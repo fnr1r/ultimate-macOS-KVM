@@ -4476,11 +4476,9 @@ def autopilot():
             if USR_TARGET_OS <= 1015 and USR_TARGET_OS >= 1013 and USR_TARGET_OS > 99:
                 cpydLog("ok", ("Selected OLD OpenCore image"))
                 cpydLog("info", ("Copying OpenCore image in place"))
-                os.system(
-                    "cp "
-                    + repoDir
-                    + "/resources/oc_store/compat_old/OpenCore.qcow2 boot/OpenCore.qcow2"
-                )
+                # at this point, fuck trying to be consistent with paths
+                # I just wanna get rid of os.system
+                shutil.copy("resources/oc_store/compat_old/OpenCore.qcow2", "boot/OpenCore.qcow2")
                 progressUpdate(32)
                 # os.system("cp resources/oc_store/compat_old/config.plist boot/config.plist")
                 # os.system("cp -R resources/oc_store/compat_old/EFI boot/EFI")
@@ -4528,32 +4526,22 @@ def autopilot():
                 cpydLog("ok", ("OpenCore image copied"))
 
             cpydLog("info", ("Copying OVMF code into place"))
-            os.system(
-                "cp " + repoDir + "/resources/ovmf/OVMF_CODE.fd ovmf/OVMF_CODE.fd"
-            )
-            os.system(
-                "cp " + repoDir + "/resources/ovmf/OVMF_VARS.fd ovmf/OVMF_VARS.fd"
-            )
+            shutil.copy("resources/ovmf/OVMF_CODE.fd", "ovmf/OVMF_CODE.fd")
+            shutil.copy("resources/ovmf/OVMF_VARS.fd", "ovmf/OVMF_VARS.fd")
             progressUpdate(40)
             cpydLog("info", ("Copying OVMF vars for resolution " + str(USR_SCREEN_RES)))
-            os.system(
-                "cp "
-                + repoDir
-                + "/resources/ovmf/OVMF_VARS_"
-                + USR_SCREEN_RES
-                + ".fd ovmf/OVMF_VARS.fd"
+            shutil.copy(
+                f"resources/ovmf/OVMF_VARS_{USR_SCREEN_RES}.fd",
+                "ovmf/OVMF_VARS.fd",
             )
             progressUpdate(46)
             cpydLog("ok", ("OVMF files copied"))
 
             # NOW COPY A DUPLICATE TO LOCAL STORE FOR RESTORATION WITH SETTINGS PRESERVATION
             cpydLog("info", ("Creating local OVMF variable store"))
-            os.system(
-                "cp "
-                + repoDir
-                + "/resources/ovmf/OVMF_VARS_"
-                + USR_SCREEN_RES
-                + ".fd ovmf/user_store/OVMF_VARS.fd"
+            shutil.copy(
+                f"resources/ovmf/OVMF_VARS_{USR_SCREEN_RES}.fd",
+                "ovmf/user_store/OVMF_VARS.fd",
             )
             progressUpdate(62)
 
