@@ -37,7 +37,7 @@ from cpydColours import color
 try:
     from pypresence import Presence
 except:
-    None
+    pass
 global FEATURE_LEVEL
 global repoDir
 global nrsDir
@@ -209,7 +209,7 @@ if dirMode == 2:
         os.mkdir("./ovmf/user_store")
         os.mkdir("./roms")
     except:
-        None
+        pass
 
 global logTime
 logTime = str(datetime.today().strftime("%d-%m-%Y_%H-%M-%S"))
@@ -300,7 +300,7 @@ if enableRPC == True:
         )
         cpydLog("ok", "Discord rich presence connected")
     except:
-        None
+        pass
 
 
 def startup():
@@ -906,7 +906,7 @@ def autopilot():
                 ),
             )
         except:
-            None
+            pass
         USR_ALLOCATED_RAM_F = USR_ALLOCATED_RAM.replace("G", "")
         USR_HDD_SIZE_F = USR_HDD_SIZE.replace("G", "")
         USR_CPU_TOTAL = USR_CPU_CORES * USR_CPU_THREADS
@@ -1211,7 +1211,7 @@ def autopilot():
                 ),
             )
         except:
-            None
+            pass
 
         clear()
         print("   " + color.BOLD + "━━━━━━━14/14━━━━━━━" + color.GRAY + "" + color.END)
@@ -1353,7 +1353,7 @@ def autopilot():
                 ),
             )
         except:
-            None
+            pass
         if USR_TARGET_OS >= 100 and USR_TARGET_OS <= 1012:
             cpydLog(
                 "warn",
@@ -1568,7 +1568,7 @@ def autopilot():
                 ),
             )
         except:
-            None
+            pass
 
         clear()
         print("   " + color.BOLD + "━━━━━━━12/14━━━━━" + color.GRAY + "━━" + color.END)
@@ -1856,7 +1856,7 @@ def autopilot():
                 ),
             )
         except:
-            None
+            pass
 
         clear()
         print("   " + color.BOLD + "━━━━━━━11/14━━━━" + color.GRAY + "━━━" + color.END)
@@ -2071,7 +2071,7 @@ def autopilot():
                 ),
             )
         except:
-            None
+            pass
 
         clear()
         print("   " + color.BOLD + "━━━━━━━10/14━━━" + color.GRAY + "━━━━" + color.END)
@@ -2234,7 +2234,7 @@ def autopilot():
                 ),
             )
         except:
-            None
+            pass
 
         clear()
         print("   " + color.BOLD + "━━━━━━━9/14━━" + color.GRAY + "━━━━━" + color.END)
@@ -2402,7 +2402,7 @@ def autopilot():
                 ),
             )
         except:
-            None
+            pass
 
         clear()
         print("   " + color.BOLD + "━━━━━━━8/1" + color.GRAY + "4━━━━━━━" + color.END)
@@ -2722,7 +2722,7 @@ def autopilot():
                 ),
             )
         except:
-            None
+            pass
 
         clear()
         print("   " + color.BOLD + "━━━━━━━7" + color.GRAY + "/14━━━━━━━" + color.END)
@@ -2886,7 +2886,7 @@ def autopilot():
                 ),
             )
         except:
-            None
+            pass
 
         clear()
         print("   " + color.BOLD + "━━━━━━" + color.GRAY + "━6/14━━━━━━━" + color.END)
@@ -3054,7 +3054,7 @@ def autopilot():
                 ),
             )
         except:
-            None
+            pass
 
         clear()
         print("   " + color.BOLD + "━━━━━" + color.GRAY + "━━5/14━━━━━━━" + color.END)
@@ -3217,7 +3217,7 @@ def autopilot():
                 ),
             )
         except:
-            None
+            pass
 
         clear()
         print("   " + color.BOLD + "━━━━" + color.GRAY + "━━━4/14━━━━━━━" + color.END)
@@ -3443,7 +3443,7 @@ def autopilot():
                 ),
             )
         except:
-            None
+            pass
 
         blob = open("./blobs/USR_TARGET_OS_NAME.apb", "w")
         blob.write(str(USR_TARGET_OS_NAME))
@@ -3636,7 +3636,7 @@ def autopilot():
                 ),
             )
         except:
-            None
+            pass
 
         cpydLog("ok", str("Stage 2 sequence initiated"))
         clear()
@@ -3945,7 +3945,7 @@ def autopilot():
                 ),
             )
         except:
-            None
+            pass
 
         print("   " + color.BOLD + "━" + color.GRAY + "━━━━━━1/14━━━━━━━" + color.END)
         print("\n   " + color.BOLD + "File name" + color.END)
@@ -4124,7 +4124,7 @@ def autopilot():
                 ),
             )
         except:
-            None
+            pass
         clear()
         time.sleep(2)
 
@@ -4154,7 +4154,7 @@ def autopilot():
                     ),
                 )
             except:
-                None
+                pass
             cpydLog("error", (errorMessage))
             print("\n   " + color.BOLD + color.RED + "UNABLE TO CONTINUE" + color.END)
             print("   Unable to continue")
@@ -4437,7 +4437,7 @@ def autopilot():
                     ),
                 )
             except:
-                None
+                pass
 
             global errorMessage
             errorMessage = "Couldn't prepare files. You may have insufficient\n           permissions or damaged files."
@@ -4604,7 +4604,7 @@ def autopilot():
                     ),
                 )
             except:
-                None
+                pass
             global errorMessage
             errorMessage = "The integrity of the wizard preference files\n           could not be verified."
             integrity = 1
@@ -4722,7 +4722,7 @@ def autopilot():
                     ),
                 )
             except:
-                None
+                pass
 
             def existingWarning():
                 global USR_CFG
@@ -4756,7 +4756,7 @@ def autopilot():
                         ),
                     )
                 except:
-                    None
+                    pass
                 print(
                     "\n   " + color.BOLD + color.YELLOW + "PROBLEM DETECTED" + color.END
                 )
@@ -5050,7 +5050,7 @@ def autopilot():
                     ),
                 )
             except:
-                None
+                pass
 
             PROC_FETCHDL = 1
             global errorMessage
@@ -5150,7 +5150,7 @@ def autopilot():
                     ),
                 )
             except:
-                None
+                pass
             global errorMessage
             errorMessage = "The local recovery image could not be found,\n           or it cannot be accessed."
             integrityImg = 1
@@ -5190,7 +5190,7 @@ def autopilot():
                         ),
                     )
                 except:
-                    None
+                    pass
                 PROC_LOCALCOPY_CVTN = 1
                 refreshStatusGUI()
                 time.sleep(1)
@@ -5246,7 +5246,7 @@ def autopilot():
                     ),
                 )
             except:
-                None
+                pass
             global errorMessage
             errorMessage = "The virtual hard disk file could not be created.\n           You may have insufficient permissions."
             integrityImg = 1
@@ -5276,7 +5276,7 @@ def autopilot():
                         ),
                     )
                 except:
-                    None
+                    pass
                 cpydLog(
                     "warn",
                     ("Existing file with name HDD.qcow2 detected, asking the user"),
@@ -5328,7 +5328,7 @@ def autopilot():
                             ),
                         )
                     except:
-                        None
+                        pass
                     cpydLog(
                         "ok",
                         (
@@ -5368,7 +5368,7 @@ def autopilot():
                             ),
                         )
                     except:
-                        None
+                        pass
                     cpydLog("ok", ("Using existing hard disk file"))
                     PROC_GENHDD = 3
                     refreshStatusGUI()
@@ -5393,7 +5393,7 @@ def autopilot():
                             ),
                         )
                     except:
-                        None
+                        pass
                     cpydLog("warn", ("Deleting HDD.qcow2"))
                     os.system("rm HDD.qcow2")
                     PROC_GENHDD = 2
@@ -5469,7 +5469,7 @@ def autopilot():
                     ),
                 )
             except:
-                None
+                pass
             global errorMessage
             errorMessage = "Could not apply preferences to generated files.\n           You may have insufficient permissions."
             integrityImg = 1
@@ -5591,7 +5591,7 @@ def autopilot():
                         ),
                     )
                 except:
-                    None
+                    pass
                 PROC_GENXML = 1
                 refreshStatusGUI()
                 cpydLog("info", ("Copying current session blobs into user backdir"))
@@ -5656,7 +5656,7 @@ def autopilot():
                     ),
                 )
             except:
-                None
+                pass
             global errorMessage
             errorMessage = "Could not set permissions on generated files.\n           You can attempt to do this manually."
             integrityImg = 1
@@ -5701,7 +5701,7 @@ def autopilot():
                     ),
                 )
             except:
-                None
+                pass
             PROC_CLEANUP = 1
             refreshStatusGUI()
             cpydLog("info", ("STARTING CLEANUP PHASE"))
@@ -5771,7 +5771,7 @@ def autopilot():
                 ),
             )
         except:
-            None
+            pass
         time.sleep(2)
 
         cpydLog("info", ("Updating variable definition"))
@@ -5814,7 +5814,7 @@ def autopilot():
                 ),
             )
         except:
-            None
+            pass
 
         cpydLog(
             "ok",
@@ -5920,7 +5920,7 @@ def autopilot():
         try:
             RPC.close()
         except:
-            None
+            pass
         customValue = 0
         if USR_CREATE_XML == "True":
             if stageSelect == "1":
