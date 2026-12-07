@@ -1,3 +1,5 @@
+I have suffered permanent brain damage from reading the code in this repository.
+
 <p align="center"><a href="https://coopydood.github.io/ultimate-macOS-KVM"><img src="https://github.com/Coopydood/ultimate-macOS-KVM/blob/dev/resources/images/ultmosBannerTextPortrait.png?raw=true" alt="Logo" width="250"/></a></p>
 
 <h2 align="center">v0.14.1</h2>
