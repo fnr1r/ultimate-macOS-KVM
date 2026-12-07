@@ -28,12 +28,18 @@ import sys
 import argparse
 import platform
 import datetime
-sys.path.append('./resources/python')
+
+repo_dir = os.path.dirname(__file__)
+sys.path.append(os.path.join(repo_dir, "resources", "python"))
+
 from cpydColours import color
 try:
     from pypresence import Presence
 except:
     None
+
+# HACK: We probably shouldn't assume that CWD is repo
+os.chdir(repo_dir)
 
 sys.path.insert(0, 'scripts')
 
