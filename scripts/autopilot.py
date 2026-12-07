@@ -14,19 +14,19 @@ Signature: 4CD28348A3DD016F
 
 """
 
-import os
-import time
-import subprocess
-import re
-import json
-import sys
 import argparse
 import datetime
-from datetime import datetime
-import timeit
-import random
-import uuid
+import json
+import os
 import platform
+import random
+import re
+import subprocess
+import sys
+import time
+import timeit
+import uuid
+from datetime import datetime
 from tkinter import Tk
 from tkinter.filedialog import askopenfilename
 
