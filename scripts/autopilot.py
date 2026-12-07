@@ -4459,7 +4459,10 @@ def autopilot():
                 )
                 backupOCPath = str(datetime.today().strftime("%d-%m-%Y_%H-%M-%S"))
                 os.mkdir(os.path.join("boot", backupOCPath))
-                os.system("mv boot/*.qcow2 boot/" + backupOCPath + "/")
+                for filename in os.listdir("boot"):
+                    if not filename.endswith(".qcow2"):
+                        continue
+                    os.rename(f"boot/{filename}", f"boot/{backupOCPath}/{filename}")
                 progressUpdate(32)
                 # os.system("mv boot/*.plist boot/"+backupOCPath+"/")
                 # os.system("mv boot/EFI boot/"+backupOCPath+"/EFI")
