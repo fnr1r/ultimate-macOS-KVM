@@ -21,6 +21,7 @@ import os
 import platform
 import random
 import re
+import shutil
 import subprocess
 import sys
 import time
@@ -41,6 +42,13 @@ global FEATURE_LEVEL
 global repoDir
 global nrsDir
 global newGenDialogs
+
+
+def banished(*args, **kwargs):
+    raise RuntimeError(f"bad! no! don't use os.system! args: {args} kwargs: {kwargs}")
+
+
+os.system = banished
 
 script = "autopilot.py"
 scriptName = "AutoPilot"
@@ -118,7 +126,8 @@ parser.add_argument(
     action="store_true",
 )
 
-repoDir = os.path.abspath(os.curdir)
+repo_dir = os.path.dirname(os.path.dirname(__file__))
+repoDir = repo_dir
 
 args = parser.parse_args()
 
@@ -204,27 +213,24 @@ if dirMode == 2:
 
 global logTime
 logTime = str(datetime.today().strftime("%d-%m-%Y_%H-%M-%S"))
+log_file = os.path.join(repo_dir, "logs", f"APC_RUN_{logTime}.log")
+
+
+def apc_log_write(*args: str):
+    with open(log_file, "at", encoding="UTF-8") as file:
+        file.write(" ".join(args))
+
 
 if enableLog == True:  # LOG SUPPORT
-    if not os.path.exists("./logs"):
-        os.system("mkdir ./logs")
+    if not os.path.exists("logs"):
+        os.mkdir("logs")
 
-    os.system(
-        "echo ULTMOS AUTOPILOT LOG "
-        + str(datetime.today().strftime("%d-%m-%Y %H:%M:%S"))
-        + " > ./logs/APC_RUN_"
-        + logTime
-        + ".log"
+    apc_log_write(
+        f"ULTMOS AUTOPILOT LOG {datetime.today().strftime('%d-%m-%Y %H:%M:%S')}"
     )
-    os.system(
-        "echo ───────────────────────────────────────────────────────────────────"
-        + " >> ./logs/APC_RUN_"
-        + logTime
-        + ".log"
-    )
+    apc_log_write("───────────────────────────────────────────────────────────────────")
 
     def cpydLog(logStatus, logMsg, *args):
-        logFile = open("./logs/APC_RUN_" + logTime + ".log", "a")
         # if logStatus == "ok":      logStatus = "[ ✔ ]"
         # if logStatus == "info":    logStatus = "[ ✦ ]"
         # if logStatus == "warn":    logStatus = "[ ⚠ ]"
@@ -249,9 +255,8 @@ if enableLog == True:  # LOG SUPPORT
         entryTime = str(datetime.today().strftime("%H:%M:%S.%f"))
         entryTime = entryTime[:-3]
         entryLine = "[" + entryTime + "]" + str(logStatus) + " " + str(logMsg) + "\n"
-        logFile.write(entryLine)
+        apc_log_write(entryLine)
         # os.system("cp ./logs/APC_RUN_"+logTime+".log ./logs/latest.log")
-        logFile.close()
 else:
 
     def cpydLog(logStatus, logMsg, *args):
@@ -318,16 +323,25 @@ def startup():
     else:
         if localNotices != True:
             cpydLog("info", ("Downloading notice list"))
-            if os.path.exists(repoDir + "/resources/.notices"):
-                os.system("rm " + repoDir + "/resources/.notices")
+            if os.path.exists(os.path.join(repoDir + "resources", ".notices")):
+                os.remove(os.path.join(repoDir + "resources", ".notices"))
             try:
-                os.system(
-                    "wget --output-document="
-                    + repoDir
-                    + "/resources/.notices -q --no-cache --no-cookies --no-dns-cache --no-check-certificate https://gist.github.com/Coopydood/b0887a6e21614c7c490ab3969662407f/raw/notices.json"
+                subprocess.run(
+                    [
+                        "wget",
+                        f"--output-document={repoDir}/resources/.notices",
+                        "-q",
+                        "--no-cache",
+                        "--no-cookies",
+                        "--no-dns-cache",
+                        "--no-check-certificate",
+                        "https://gist.github.com/Coopydood/b0887a6e21614c7c490ab3969662407f/raw/notices.json",
+                    ],
+                    check=True,
                 )
+
                 cpydLog("ok", ("Notice list downloaded"))
-            except Exception:
+            except subprocess.CalledProcessError:
                 skipNotices = True
                 cpydLog(
                     "error",
@@ -342,8 +356,8 @@ def startup():
         if os.path.exists(repoDir + "/resources/.notices"):
             cpydLog("info", ("Checking notice list"))
             try:
-                noticeFile = open(repoDir + "/resources/.notices")
-                noticeData = json.load(noticeFile)
+                with open(os.path.join(repoDir, "resources", ".notices"), "rt", encoding="UTF-8") as noticeFile:
+                    noticeData = json.load(noticeFile)
                 global notices
                 global noticeArray
                 notices = [y for y in noticeData["autopilot"]]
@@ -518,6 +532,7 @@ clear()
 
 
 def showNotice():
+    # WTF is activeNotice?
     global noticeGoBackAction
     if skipNotices != True:
         clear()
@@ -3905,7 +3920,10 @@ def autopilot():
         cpydLog("ok", str("Stage 1 sequence initiated"))
         # remove stale blobs
         cpydLog("ok", str("Removing stale blobs"))
-        os.system("mv -f ./blobs/*.apb ./blobs/stale/")
+        for filename in os.listdir("blobs"):
+            if not filename.endswith(".apb"):
+                continue
+            os.replace(os.path.join("blobs", filename), os.path.join("blobs", "stale", filename))
         # os.system("mv -f /blobs/CDN_CONTROL ./blobs/stale/")
         defaultValue = "boot.sh"
         clear()
@@ -4161,7 +4179,8 @@ def autopilot():
                 handoff()
 
             elif stageSelectE == "2":
-                os.system("./scripts/autopilot.py")
+                # FIXME: is this supposed to be a new process, or not???
+                os.execl(sys.executable, "./scripts/autopilot.py")
 
             elif stageSelectE == "q" or stageSelectE == "Q":
                 return
@@ -4424,13 +4443,7 @@ def autopilot():
             errorMessage = "Couldn't prepare files. You may have insufficient\n           permissions or damaged files."
             refreshStatusGUI()
             cpydLog("info", ("Setting up environment"))
-            os.system(
-                "cp "
-                + repoDir
-                + "/resources/baseConfig "
-                + repoDir
-                + "/resources/config.sh"
-            )
+            shutil.copy(os.path.join(repoDir, "resources", "baseConfig"), os.path.join(repoDir, "resources", "config.sh"))
             progressUpdate(12)
             cpydLog("ok", ("Copied baseConfig into live working file"))
             time.sleep(1)
@@ -4445,7 +4458,7 @@ def autopilot():
                     ),
                 )
                 backupOCPath = str(datetime.today().strftime("%d-%m-%Y_%H-%M-%S"))
-                os.system("mkdir boot/" + backupOCPath)
+                os.mkdir(os.path.join("boot", backupOCPath))
                 os.system("mv boot/*.qcow2 boot/" + backupOCPath + "/")
                 progressUpdate(32)
                 # os.system("mv boot/*.plist boot/"+backupOCPath+"/")
